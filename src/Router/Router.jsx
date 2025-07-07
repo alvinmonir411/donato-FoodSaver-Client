@@ -13,6 +13,11 @@ import Allusers from "../Admin/Components/Allusers";
 import UpdateProfile from "../LinkComponent/UpdateProfile";
 import AdminPrivetroute from "../Admin/Pages/AdminPrivetroute";
 import HomeDashboard from "../Dashboard/HomeDashboard";
+import AddDonate from "../Users/Components/AddDonate";
+import RequestCharityRole from "../Users/Pages/RequestCharityRole";
+import UserPrivetRoute from "../Users/Pages/UserPrivetRoute";
+import CharityRequests from "../Admin/Pages/CharityRequests";
+import ManageUsers from "../Admin/Pages/ManageUsers";
 
 const router = createBrowserRouter([
   {
@@ -41,17 +46,43 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
+        element: <HomeDashboard />,
+      },
+      // fot user
+      {
+        path: "user/add-donate",
+        element: (
+          <UserPrivetRoute>
+            <AddDonate />
+          </UserPrivetRoute>
+        ),
+      },
+      {
+        path: "user/charity",
+        element: (
+          <UserPrivetRoute>
+            <RequestCharityRole />
+          </UserPrivetRoute>
+        ),
+      },
+      // for admin
+      {
+        path: "admin/users",
+        element: <AdminPrivetroute></AdminPrivetroute>,
+      },
+      {
+        path: "admin/charity-requests",
         element: (
           <AdminPrivetroute>
-            <HomeDashboard />
+            <CharityRequests />
           </AdminPrivetroute>
         ),
       },
       {
-        path: "admin/users",
+        path: "admin/assign-role",
         element: (
           <AdminPrivetroute>
-            <Allusers />
+            <ManageUsers />
           </AdminPrivetroute>
         ),
       },

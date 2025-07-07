@@ -6,6 +6,7 @@ import CommonNavLinks from "./CommonNavLinks";
 import AdminNavLinks from "../Admin/Components/AdminNavLinks";
 import useUserRole from "../Hooks/useUserRole";
 import SidebarProfile from "./SidebarProfile ";
+import UserNavlinks from "../Users/Pages/UserNavlinks";
 
 const Dashboard = () => {
   const { role, isRoleLoading } = useUserRole();
@@ -23,7 +24,6 @@ const Dashboard = () => {
       <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
 
       <div className="drawer-content flex flex-col relative">
-   
         <label
           htmlFor="my-drawer-2"
           className="btn btn-square btn-ghost drawer-button lg:hidden absolute top-4 left-4 z-10"
@@ -57,8 +57,12 @@ const Dashboard = () => {
         >
           {/* Top Links */}
           <div className="space-y-3 mt-10">
+            <h1 className="font-bold capitalize text-blue-600 text-center md:text-4xl">
+              {role}
+            </h1>
             <CommonNavLinks />
-            {role === "admin" && <AdminNavLinks />}
+            <div>{role === "admin" && <AdminNavLinks />}</div>
+            <div>{role === "user" && <UserNavlinks />}</div>
           </div>
 
           {/* Bottom Profile + Logout */}
