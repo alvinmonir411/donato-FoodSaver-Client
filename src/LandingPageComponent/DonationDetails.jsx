@@ -2,13 +2,16 @@ import React, { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import useAxiosSecure from "../Hooks/useAxiosSecure";
+
 import LoadingSpiner from "../Shared/LoadingSpiner";
 import { toast } from "react-toastify";
 import { AuthContext } from "../Auth/AuthProvider";
 import useUserRole from "../Hooks/useUserRole";
 import FormInput from "./FormInput";
 import StatusBadge from "./StatusBadge";
+import { FaStar } from "react-icons/fa";
+import useAxiosSecure from "../Hooks/useAxiosSecure";
+
 const DonationDetails = () => {
   const { id } = useParams();
   const axiosSecure = useAxiosSecure();
@@ -21,6 +24,12 @@ const DonationDetails = () => {
   const [requestPickupTime, setRequestPickupTime] = useState("");
   const [pickupConfirmed, setPickupConfirmed] = useState(false);
 
+  // --- Review state ---
+  const [showReviewModal, setShowReviewModal] = useState(false);
+  const [reviewDescription, setReviewDescription] = useState("");
+  const [reviewRating, setReviewRating] = useState(0);
+
+  // Fetch donation details
   const {
     data: donation,
     isLoading,
@@ -28,11 +37,21 @@ const DonationDetails = () => {
   } = useQuery({
     queryKey: ["donation-details", id],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/donations/${id}`);
+      const res = await axiosSecure.get(`donations/${id}`);
       return res.data;
     },
   });
 
+  // Fetch reviews for this donation
+  const { data: reviews = [], isLoading: reviewsLoading } = useQuery({
+    queryKey: ["reviews", id],
+    queryFn: async () => {
+      const res = await axiosSecure.get(`reviews?donationId=${id}`);
+      return res.data;
+    },
+  });
+  console.log(reviews);
+  // Mutation to add favorite
   const favoriteMutation = useMutation({
     mutationFn: async () => {
       const res = await axiosSecure.post(`favorites`, {
@@ -45,14 +64,15 @@ const DonationDetails = () => {
     onError: () => toast.error("Failed to add to favorites."),
   });
 
+  // Mutation to submit request
   const requestMutation = useMutation({
     mutationFn: async () => {
-      if (!user || !user.email || !user.displayName) {
+      if (!user || !user?.email || !user?.displayName) {
         throw new Error("Missing user info.");
       }
-      return await axiosSecure.patch(`/donations/${id}/request`, {
-        charityName: user.displayName,
-        charityEmail: user.email,
+      return await axiosSecure.patch(`donations/${id}/request`, {
+        charityName: user?.displayName,
+        charityEmail: user?.email,
         requestDescription,
         requestPickupTime,
         Pickupstatus: "Pending",
@@ -72,9 +92,10 @@ const DonationDetails = () => {
     },
   });
 
+  // Mutation to confirm pickup
   const pickupMutation = useMutation({
     mutationFn: async () => {
-      return await axiosSecure.patch(`/donations/${id}/pickup`);
+      return await axiosSecure.patch(`donations/${id}/pickup`);
     },
     onSuccess: () => {
       toast.success("Pickup confirmed. Thank you!");
@@ -84,6 +105,42 @@ const DonationDetails = () => {
     },
     onError: (err) => {
       const msg = err.response?.data?.message || "Failed to confirm pickup.";
+      toast.error(msg);
+    },
+  });
+
+  // Mutation to add review
+
+  const reviewMutation = useMutation({
+    mutationFn: async () => {
+      if (!user || !user.email || !user.displayName) {
+        throw new Error("Missing user info.");
+      }
+      if (reviewRating === 0) {
+        throw new Error("Please provide a rating.");
+      }
+      return await axiosSecure.post(`reviews`, {
+        donationId: id,
+        donationTitle: donation?.title,
+        restaurantName: donation?.restaurantName,
+        reviewerName: user?.displayName,
+        reviewerEmail: user?.email,
+        rating: reviewRating,
+        description: reviewDescription,
+      });
+    },
+    onSuccess: () => {
+      toast.success("Review submitted!");
+      setShowReviewModal(false);
+      setReviewDescription("");
+      setReviewRating(0);
+      queryClient.invalidateQueries(["reviews", id]);
+    },
+    onError: (err) => {
+      const msg =
+        err.response?.data?.message ||
+        err.message ||
+        "Failed to submit review.";
       toast.error(msg);
     },
   });
@@ -106,7 +163,7 @@ const DonationDetails = () => {
     donation.requestedBy === user.email;
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl">
+    <div className="container mx-auto px-4 py-8 max-w-6xl space-y-10">
       <div className=" rounded-2xl shadow-md overflow-hidden">
         <div className="md:flex">
           <img
@@ -179,11 +236,53 @@ const DonationDetails = () => {
         </div>
       </div>
 
-      {/* MODAL */}
+      {/* Review Section */}
+      <div className=" rounded-xl  shadow-md p-6">
+        <h2 className="text-2xl font-semibold mb-4">Reviews</h2>
+
+        {reviewsLoading ? (
+          <LoadingSpiner />
+        ) : reviews.length === 0 ? (
+          <p className="">No reviews yet.</p>
+        ) : (
+          <ul className="space-y-4 max-h-72 overflow-y-auto">
+            {reviews.map((review) => (
+              <li
+                key={review._id}
+                className="border border-gray-200 rounded-lg p-4"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <p className="font-semibold">{review.reviewerName}</p>
+                  <div className="flex space-x-1 text-yellow-400">
+                    {[...Array(5)].map((_, i) => (
+                      <FaStar
+                        key={i}
+                        className={
+                          i < review.rating ? "fill-current" : "text-gray-300"
+                        }
+                      />
+                    ))}
+                  </div>
+                </div>
+                <p className="">{review.description}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <button
+          onClick={() => setShowReviewModal(true)}
+          className="mt-6 px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-semibold"
+        >
+          Add Review
+        </button>
+      </div>
+
+      {/* Request Modal */}
       <AnimatePresence>
         {showRequestModal && (
           <motion.div
-            key="modal"
+            key="modal-request"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
@@ -272,6 +371,99 @@ const DonationDetails = () => {
                     {requestMutation.isLoading
                       ? "Submitting..."
                       : "Submit Request"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Review Modal */}
+      <AnimatePresence>
+        {showReviewModal && (
+          <motion.div
+            key="modal-review"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-opacity-70"
+          >
+            <div className="bg-white text-black rounded-xl p-6 w-full max-w-md shadow-lg relative overflow-y-auto max-h-[90vh]">
+              <button
+                onClick={() => setShowReviewModal(false)}
+                className="absolute top-3 right-4 text-gray-500 hover:text-gray-700 text-2xl"
+              >
+                &times;
+              </button>
+
+              <h2 className="text-2xl font-bold mb-4 text-center text-indigo-700">
+                Add Review
+              </h2>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  reviewMutation.mutate();
+                }}
+                className="space-y-4"
+              >
+                <FormInput
+                  label="Reviewer Name"
+                  value={user?.displayName || ""}
+                  readOnly
+                />
+
+                <div>
+                  <label className="block font-medium mb-1 text-sm">
+                    Rating <span className="text-red-500">*</span>
+                  </label>
+                  <div className="flex space-x-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <FaStar
+                        key={star}
+                        size={28}
+                        className={`cursor-pointer ${
+                          reviewRating >= star
+                            ? "text-yellow-400"
+                            : "text-gray-300"
+                        }`}
+                        onClick={() => setReviewRating(star)}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-medium mb-1 text-sm">
+                    Review Description <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    required
+                    value={reviewDescription}
+                    onChange={(e) => setReviewDescription(e.target.value)}
+                    className="w-full p-2 border border-gray-300 rounded-lg focus:outline-indigo-500"
+                    rows="4"
+                    placeholder="Write your review here..."
+                  />
+                </div>
+
+                <div className="flex justify-end pt-4 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowReviewModal(false)}
+                    className="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={reviewMutation.isLoading}
+                    className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-semibold"
+                  >
+                    {reviewMutation.isLoading
+                      ? "Submitting..."
+                      : "Submit Review"}
                   </button>
                 </div>
               </form>

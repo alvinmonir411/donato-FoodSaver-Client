@@ -171,9 +171,7 @@ const Navber = () => {
                     <li>
                       <NavLink to="dashboard">Dashboard</NavLink>
                     </li>
-                    <li>
-                      <NavLink to="updateProfile">Update Profile</NavLink>
-                    </li>
+
                     <li>
                       <button onClick={() => handleLogOut()}>LogOut</button>
                     </li>

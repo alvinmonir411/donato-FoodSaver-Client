@@ -9,7 +9,6 @@ import RegisterPage from "../Authinticationpage/RegisterPage";
 import Login from "../Authinticationpage/Login";
 import NotFoundPage from "../Erore_page/NotFoundPage";
 import Dashboard from "../Dashboard/Dashboard";
-
 import AdminPrivetroute from "../Admin/Pages/AdminPrivetroute";
 import HomeDashboard from "../Dashboard/HomeDashboard";
 import RequestCharityRole from "../Users/Pages/RequestCharityRole";
@@ -24,6 +23,9 @@ import AllDonations from "../LandingPageComponent/AllDonations";
 import DonationDetails from "../LandingPageComponent/DonationDetails";
 import RequestDonations from "../Restrunet/RequestDonations";
 import FavoritesPage from "../ComonComponent/FavoritesPage";
+import TransactionHistory from "../Users/Pages/TransactionHistory";
+import MyReviews from "../Users/Pages/MyReviews";
+import UserProfile from "../Users/Pages/UserProfile";
 
 const router = createBrowserRouter([
   {
@@ -35,7 +37,6 @@ const router = createBrowserRouter([
       { path: "about", element: <About /> },
       { path: "services", element: <Services /> },
       { path: "contact", element: <Contact /> },
-
       { path: "donations", Component: AllDonations },
       {
         path: "donations/:id",
@@ -61,6 +62,10 @@ const router = createBrowserRouter([
       },
       // fot user
       {
+        path: "profile",
+        element: <UserProfile />,
+      },
+      {
         path: "add-donation",
         element: <AddDonate />,
       },
@@ -69,8 +74,16 @@ const router = createBrowserRouter([
         Component: MyDonations,
       },
       {
+        path: "reviews",
+        element: <MyReviews />,
+      },
+      {
         path: "favorites",
         element: <FavoritesPage />,
+      },
+      {
+        path: "transactions",
+        element: <TransactionHistory />,
       },
       {
         path: "user/charity",
