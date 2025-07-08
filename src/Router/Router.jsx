@@ -9,8 +9,7 @@ import RegisterPage from "../Authinticationpage/RegisterPage";
 import Login from "../Authinticationpage/Login";
 import NotFoundPage from "../Erore_page/NotFoundPage";
 import Dashboard from "../Dashboard/Dashboard";
-import Allusers from "../Admin/Components/Allusers";
-import UpdateProfile from "../LinkComponent/UpdateProfile";
+
 import AdminPrivetroute from "../Admin/Pages/AdminPrivetroute";
 import HomeDashboard from "../Dashboard/HomeDashboard";
 import RequestCharityRole from "../Users/Pages/RequestCharityRole";
@@ -24,6 +23,7 @@ import ManageDonations from "../Admin/Pages/ManageDonations";
 import AllDonations from "../LandingPageComponent/AllDonations";
 import DonationDetails from "../LandingPageComponent/DonationDetails";
 import RequestDonations from "../Restrunet/RequestDonations";
+import FavoritesPage from "../ComonComponent/FavoritesPage";
 
 const router = createBrowserRouter([
   {
@@ -35,7 +35,7 @@ const router = createBrowserRouter([
       { path: "about", element: <About /> },
       { path: "services", element: <Services /> },
       { path: "contact", element: <Contact /> },
-      { path: "updateProfile", element: <UpdateProfile /> },
+
       { path: "donations", Component: AllDonations },
       {
         path: "donations/:id",
@@ -68,7 +68,10 @@ const router = createBrowserRouter([
         path: "my-donations",
         Component: MyDonations,
       },
-
+      {
+        path: "favorites",
+        element: <FavoritesPage />,
+      },
       {
         path: "user/charity",
         element: (

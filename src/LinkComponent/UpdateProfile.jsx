@@ -7,23 +7,23 @@ import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
 import { getAuth, updateProfile } from "firebase/auth"; // Import Firebase methods
 
 const UpdateProfile = () => {
-  const axiosSecure = useAxiosSecure(); // Custom hook for axios with token verification
+  const axiosSecure = useAxiosSecure();
 
-  const [name, setName] = useState(""); // State for the user's name
-  const [photoUrl, setPhotoUrl] = useState(""); // State for the user's photo URL
-  const [imageFile, setImageFile] = useState(null); // State for selected image file
-  const [loading, setLoading] = useState(false); // State for loading indicator
+  const [name, setName] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("");
+  const [imageFile, setImageFile] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   // Fetch the current user data when the component loads
   useEffect(() => {
     const loadUserData = async () => {
       try {
-        const response = await axiosSecure.get("/api/user/me"); // Get user data from the backend
-        const { name, photoUrl } = response.data; // Extract the name and photoUrl
-        setName(name || ""); // Set the name and photo URL if they exist
+        const response = await axiosSecure.get("/api/user/me");
+        const { name, photoUrl } = response.data;
+        setName(name || "");
         setPhotoUrl(photoUrl || "");
       } catch (error) {
-        console.error("Error fetching user data", error); // Log any errors
+        console.error("Error fetching user data", error);
       }
     };
     loadUserData();
@@ -34,60 +34,55 @@ const UpdateProfile = () => {
     setImageFile(e.target.files[0]);
   };
 
-  // Handle form submission for updating profile
   const handleSubmit = async (e) => {
-    e.preventDefault(); // Prevent default form behavior
-    setLoading(true); // Set loading to true
+    e.preventDefault();
+    setLoading(true);
 
     try {
-      let updatedPhotoUrl = photoUrl; // Set default photo URL to current one
+      // Set default photo URL to current one
       console.log(updatedPhotoUrl);
 
       if (imageFile) {
-        // Upload image to ImgBB if a new image is selected
         const formData = new FormData();
         formData.append("image", imageFile);
 
         const response = await axios.post(
-          "https://api.imgbb.com/1/upload", // ImgBB API endpoint
+          "https://api.imgbb.com/1/upload",
           formData,
           {
             params: {
-              key: import.meta.env.VITE_IMGBB_API_KEY, // API Key should be in params
+              key: import.meta.env.VITE_IMGBB_API_KEY,
             },
           }
         );
 
-        updatedPhotoUrl = response.data.data.url; // Get the URL of the uploaded image
+        updatedPhotoUrl = response.data.data.url;
       }
 
-      // Send updated name and photo URL to the backend (MongoDB)
       await axiosSecure.put("/api/user/update", {
         name,
         photoUrl: updatedPhotoUrl,
       });
 
-      // Now update the Firebase profile
-      const auth = getAuth(); // Get Firebase authentication instance
-      const user = auth.currentUser; // Get the current logged-in user
+      const auth = getAuth();
+      const user = auth.currentUser;
 
       if (user) {
-        // Update Firebase Authentication profile
         await updateProfile(user, {
-          displayName: name, // Update the display name in Firebase
-          photoURL: updatedPhotoUrl, // Update the profile photo URL in Firebase
+          displayName: name,
+          photoURL: updatedPhotoUrl,
         });
 
-        setLoading(false); // Set loading to false
-        toast.success("Profile updated successfully!"); // Show success toast
+        setLoading(false);
+        toast.success("Profile updated successfully!");
       } else {
-        setLoading(false); // Set loading to false if no user is logged in
-        toast.error("No user is logged in."); // Show error toast
+        setLoading(false);
+        toast.error("No user is logged in.");
       }
     } catch (error) {
-      setLoading(false); // Set loading to false
-      console.error("Error updating profile", error); // Log any errors
-      toast.error("Profile update failed!"); // Show error toast
+      setLoading(false);
+      console.error("Error updating profile", error);
+      toast.error("Profile update failed!");
     }
   };
 

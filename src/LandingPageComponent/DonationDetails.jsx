@@ -35,7 +35,7 @@ const DonationDetails = () => {
 
   const favoriteMutation = useMutation({
     mutationFn: async () => {
-      const res = await axiosSecure.post(`/favorites`, {
+      const res = await axiosSecure.post(`favorites`, {
         donationId: id,
         userEmail: user.email,
       });
@@ -107,7 +107,7 @@ const DonationDetails = () => {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <div className="bg-white rounded-2xl shadow-md overflow-hidden">
+      <div className=" rounded-2xl shadow-md overflow-hidden">
         <div className="md:flex">
           <img
             src={donation.image}
@@ -115,11 +115,9 @@ const DonationDetails = () => {
             className="w-full md:w-1/2 h-64 object-cover"
           />
           <div className="p-6 md:w-1/2 space-y-4">
-            <h1 className="text-3xl font-bold text-gray-800">
-              {donation.title}
-            </h1>
+            <h1 className="text-3xl font-bold ">{donation.title}</h1>
 
-            <div className="space-y-1 text-gray-700">
+            <div className="space-y-1 ">
               <p>
                 <strong>Type:</strong> {donation.foodType}
               </p>
@@ -189,9 +187,9 @@ const DonationDetails = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-opacity-70"
           >
-            <div className="bg-white rounded-xl p-6 w-full max-w-md shadow-lg relative overflow-y-auto max-h-[90vh]">
+            <div className="bg-white text-black rounded-xl p-6 w-full max-w-md shadow-lg relative overflow-y-auto max-h-[90vh]">
               <button
                 onClick={() => setShowRequestModal(false)}
                 className="absolute top-3 right-4 text-gray-500 hover:text-gray-700 text-2xl"
