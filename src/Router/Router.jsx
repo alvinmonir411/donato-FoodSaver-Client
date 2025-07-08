@@ -13,11 +13,17 @@ import Allusers from "../Admin/Components/Allusers";
 import UpdateProfile from "../LinkComponent/UpdateProfile";
 import AdminPrivetroute from "../Admin/Pages/AdminPrivetroute";
 import HomeDashboard from "../Dashboard/HomeDashboard";
-import AddDonate from "../Users/Components/AddDonate";
 import RequestCharityRole from "../Users/Pages/RequestCharityRole";
 import UserPrivetRoute from "../Users/Pages/UserPrivetRoute";
 import CharityRequests from "../Admin/Pages/CharityRequests";
 import ManageUsers from "../Admin/Pages/ManageUsers";
+import AddDonate from "./../Shared/AddDonate";
+import MyDonations from "../Shared/MyDonations";
+import UpdateDonation from "../Restrunet/UpdateDonation";
+import ManageDonations from "../Admin/Pages/ManageDonations";
+import AllDonations from "../LandingPageComponent/AllDonations";
+import DonationDetails from "../LandingPageComponent/DonationDetails";
+import RequestDonations from "../Restrunet/RequestDonations";
 
 const router = createBrowserRouter([
   {
@@ -30,6 +36,11 @@ const router = createBrowserRouter([
       { path: "services", element: <Services /> },
       { path: "contact", element: <Contact /> },
       { path: "updateProfile", element: <UpdateProfile /> },
+      { path: "donations", Component: AllDonations },
+      {
+        path: "donations/:id",
+        element: <DonationDetails />,
+      },
     ],
   },
   {
@@ -50,13 +61,14 @@ const router = createBrowserRouter([
       },
       // fot user
       {
-        path: "user/add-donate",
-        element: (
-          <UserPrivetRoute>
-            <AddDonate />
-          </UserPrivetRoute>
-        ),
+        path: "add-donation",
+        element: <AddDonate />,
       },
+      {
+        path: "my-donations",
+        Component: MyDonations,
+      },
+
       {
         path: "user/charity",
         element: (
@@ -64,6 +76,15 @@ const router = createBrowserRouter([
             <RequestCharityRole />
           </UserPrivetRoute>
         ),
+      },
+      // for restrurent
+      {
+        path: "restaurant/update-donation/:id",
+        element: <UpdateDonation />,
+      },
+      {
+        path: "requested-donations",
+        element: <RequestDonations />,
       },
       // for admin
       {
@@ -83,6 +104,14 @@ const router = createBrowserRouter([
         element: (
           <AdminPrivetroute>
             <ManageUsers />
+          </AdminPrivetroute>
+        ),
+      },
+      {
+        path: "admin/manage-donations",
+        element: (
+          <AdminPrivetroute>
+            <ManageDonations />
           </AdminPrivetroute>
         ),
       },

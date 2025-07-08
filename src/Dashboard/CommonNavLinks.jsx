@@ -21,18 +21,6 @@ const CommonNavLinks = ({ navLinkClass }) => (
         Dashboard
       </NavLink>
     </li>
-    <li>
-      <NavLink to="/dashboard/orders" className={navLinkClass}>
-        <FaClipboardList />
-        Orders
-      </NavLink>
-    </li>
-    <li>
-      <NavLink to="/dashboard/products" className={navLinkClass}>
-        <FaBoxOpen />
-        Products
-      </NavLink>
-    </li>
   </>
 );
 

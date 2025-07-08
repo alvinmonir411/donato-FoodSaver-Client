@@ -5,7 +5,7 @@ import { FaCogs, FaHandHoldingHeart, FaHeart } from "react-icons/fa";
 const UserNavlinks = ({ navLinkClass }) => (
   <>
     <li>
-      <NavLink to="/dashboard/user/add-donate" className={navLinkClass}>
+      <NavLink to="/dashboard/add-donation" className={navLinkClass}>
         <FaHandHoldingHeart />
         Add-Donate
       </NavLink>

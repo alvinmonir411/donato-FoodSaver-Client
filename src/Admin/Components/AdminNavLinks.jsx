@@ -1,6 +1,12 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import { FaUsersCog, FaCogs, FaUsers } from "react-icons/fa";
+import {
+  FaCogs,
+  FaUsers,
+  FaClipboardList,
+  FaInbox,
+  FaStar,
+} from "react-icons/fa";
 
 const AdminNavLinks = ({ navLinkClass }) => (
   <>
@@ -11,19 +17,33 @@ const AdminNavLinks = ({ navLinkClass }) => (
       </NavLink>
     </li>
     <li>
-      <NavLink
-        to="/dashboard/admin/charity-requests"
-        className="flex items-center gap-2"
-      >
-        <FaUsers /> Charity Requests
+      <NavLink to="/dashboard/admin/charity-requests" className={navLinkClass}>
+        <FaUsers />
+        Manage Role Requests
       </NavLink>
-    </li>{" "}
+    </li>
     <li>
-      <NavLink
-        to="/dashboard/admin/assign-role"
-        className="flex items-center gap-2"
-      >
-        <FaUsers /> Manage Users
+      <NavLink to="/dashboard/admin/assign-role" className={navLinkClass}>
+        <FaUsers />
+        Manage Users
+      </NavLink>
+    </li>
+    <li>
+      <NavLink to="/dashboard/admin/manage-donations" className={navLinkClass}>
+        <FaClipboardList />
+        Manage Donations
+      </NavLink>
+    </li>
+    <li>
+      <NavLink to="/dashboard/admin/manage-requests" className={navLinkClass}>
+        <FaInbox />
+        Manage Requests
+      </NavLink>
+    </li>
+    <li>
+      <NavLink to="/dashboard/admin/feature-donations" className={navLinkClass}>
+        <FaStar />
+        Feature Donations
       </NavLink>
     </li>
   </>

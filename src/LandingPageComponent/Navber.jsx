@@ -22,7 +22,18 @@ const Navber = () => {
           Home
         </NavLink>
       </li>
-
+      <li>
+        <NavLink
+          to="/donations"
+          className={({ isActive }) =>
+            `px-3 py-1 transition-all rounded ${
+              isActive ? "underline text-blue-500 font-semibold" : ""
+            }`
+          }
+        >
+          All Donations
+        </NavLink>
+      </li>
       <li>
         <NavLink
           to="/about"
@@ -59,6 +70,18 @@ const Navber = () => {
           }
         >
           Contact
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="dashboard"
+          className={({ isActive }) =>
+            `px-3 py-1 transition-all rounded ${
+              isActive ? "underline text-blue-500 font-semibold" : ""
+            }`
+          }
+        >
+          Dashboard
         </NavLink>
       </li>
     </>
