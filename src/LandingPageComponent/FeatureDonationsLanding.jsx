@@ -18,14 +18,14 @@ const FeatureDonationsLanding = () => {
 
   if (featuredDonations.length === 0)
     return (
-      <div className="text-center py-10 text-gray-600">
+      <div className="text-center py-10 ">
         No featured donations available right now.
       </div>
     );
 
   return (
     <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h2 className="text-4xl font-extrabold mb-8 text-center text-gray-900">
+      <h2 className="text-4xl font-extrabold mb-8 text-center ">
         Featured Donations
       </h2>
 
@@ -34,7 +34,7 @@ const FeatureDonationsLanding = () => {
           <Link
             to={`/donations/${donation._id}`}
             key={donation._id}
-            className="group block bg-white rounded-xl shadow-md overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-lg"
+            className="group block  rounded-xl shadow-md overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-lg"
             aria-label={`View details of ${donation.title}`}
           >
             <div className="relative w-full h-48 overflow-hidden rounded-t-xl">
@@ -53,21 +53,15 @@ const FeatureDonationsLanding = () => {
 
             <div className="p-4 space-y-1">
               <h3
-                className="text-lg font-semibold text-gray-900 truncate"
+                className="text-lg font-semibold  truncate"
                 title={donation.title}
               >
                 {donation.title}
               </h3>
-              <p
-                className="text-sm text-gray-600 truncate"
-                title={donation.foodType}
-              >
+              <p className="text-sm  truncate" title={donation.foodType}>
                 Food Type: {donation.foodType}
               </p>
-              <p
-                className="text-sm text-gray-600 truncate"
-                title={donation.restaurantName}
-              >
+              <p className="text-sm  truncate" title={donation.restaurantName}>
                 Restaurant: {donation.restaurantName}
               </p>
             </div>
