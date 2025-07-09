@@ -39,6 +39,7 @@ import { Elements } from "@stripe/react-stripe-js";
 import CharityFavorites from "./../Charity/CharityFavorites";
 
 import FeatureDonations from "./../Admin/Pages/FeatureDonations";
+import DonationStats from "../Restrunet/DonationStats";
 
 const router = createBrowserRouter([
   {
@@ -132,6 +133,7 @@ const router = createBrowserRouter([
       // =============================
       // 🧑‍🍳 Restaurant Role Protected Routes
       // =============================
+
       {
         path: "my-donations",
         element: (
