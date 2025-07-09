@@ -8,6 +8,7 @@ import useUserRole from "../Hooks/useUserRole";
 import SidebarProfile from "./SidebarProfile ";
 import UserNavlinks from "../Users/Pages/UserNavlinks";
 import RestrurentNavlink from "../Restrunet/RestrurentNavlink";
+import CharityNavLinks from "../Charity/CharityNavLinks";
 
 const Dashboard = () => {
   const { role, isRoleLoading } = useUserRole();
@@ -65,6 +66,7 @@ const Dashboard = () => {
             <div>{role === "admin" && <AdminNavLinks />}</div>
             <div>{role === "user" && <UserNavlinks />}</div>
             <div>{role === "Restaurant" && <RestrurentNavlink />}</div>
+            <div>{role === "charity" && <CharityNavLinks />}</div>
           </div>
 
           {/* Bottom Profile + Logout */}

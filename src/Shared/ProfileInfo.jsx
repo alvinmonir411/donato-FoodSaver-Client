@@ -1,4 +1,3 @@
-// components/ProfileInfo.jsx
 import React from "react";
 
 const ProfileInfo = ({ user, role }) => {

@@ -1,13 +1,13 @@
 import React from "react";
 import Slider from "../ComonComponent/Slider";
-import { NavLink } from "react-router";
+import FeatureDonationsLanding from "../LandingPageComponent/FeatureDonationsLanding";
 
 const Home = () => {
   return (
     <div>
       <div>
         <Slider />
-        <NavLink></NavLink>
+        <FeatureDonationsLanding />
       </div>
     </div>
   );

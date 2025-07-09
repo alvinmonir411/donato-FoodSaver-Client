@@ -3,19 +3,22 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import useAxiosSecure from "../Hooks/useAxiosSecure";
+import { use } from "react";
+import { AuthContext } from "../Auth/AuthProvider";
+import LoadingSpiner from "../Shared/LoadingSpiner";
 
 const FavoritesPage = () => {
   const axiosSecure = useAxiosSecure();
   const queryClient = useQueryClient();
-
+  const { user } = use(AuthContext);
   const { data: favorites = [], isLoading } = useQuery({
-    queryKey: ["favorites"],
+    queryKey: ["favorites", user?.email],
     queryFn: async () => {
-      const res = await axiosSecure.get("/favorites");
+      const res = await axiosSecure.get(`/favorites?email=${user?.email}`);
       return res.data;
     },
   });
-
+  console.log(favorites);
   const { mutate: removeFavorite } = useMutation({
     mutationFn: async (donationId) => {
       await axiosSecure.delete(`/favorites/${donationId}`);
@@ -24,9 +27,9 @@ const FavoritesPage = () => {
       toast.success("Removed from favorites");
       queryClient.invalidateQueries(["favorites"]);
     },
-});
+  });
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <LoadingSpiner />;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
