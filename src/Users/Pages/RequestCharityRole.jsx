@@ -15,7 +15,8 @@ const RequestCharityRole = () => {
   const axiosSecure = useAxiosSecure();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [requestStatus, setRequestStatus] = useState(null);
-
+  const [formData, setFormData] = useState(null);
+  console.log(user);
   const {
     register,
     handleSubmit,
@@ -31,30 +32,11 @@ const RequestCharityRole = () => {
   });
 
   // Check if user has already applied
-  useEffect(() => {
-    const checkStatus = async () => {
-      try {
-        const res = await axiosSecure.get(
-          `/charity_role_requests/check/${user.email}`
-        );
-        if (res.data.requestStatus) {
-          console.log(res.data);
-          setRequestStatus(res.data.status);
-        }
-      } catch (error) {
-        console.error("Failed to check request status");
-      }
-    };
-
-    if (user?.email) {
-      checkStatus();
-    }
-  }, [user, axiosSecure]);
 
   const onFormSubmit = async (data) => {
     try {
       const res = await axiosSecure.get(
-        `/charity_role_requests/check/${user.email}`
+        `charity_role_requests/check/${user.email}`
       );
 
       if (res.data.applied) {
@@ -63,7 +45,7 @@ const RequestCharityRole = () => {
         );
         return;
       }
-
+      setFormData(data);
       // Open Stripe modal
       setIsModalOpen(true);
     } catch (err) {
@@ -188,6 +170,7 @@ const RequestCharityRole = () => {
                   <CheckoutForm
                     setIsModalOpen={setIsModalOpen}
                     onSuccess={onPaymentSuccess}
+                    formData={formData}
                   />
                 </Elements>
               </div>

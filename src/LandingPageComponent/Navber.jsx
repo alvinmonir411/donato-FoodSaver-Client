@@ -105,7 +105,7 @@ const Navber = () => {
       transition={{ duration: 0.7 }}
       className=" bg-base-100 shadow-sm"
     >
-      <div className="navbar">
+      <div className="navbar ">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -122,7 +122,7 @@ const Navber = () => {
             <img
               src="/NavLogo1.png"
               alt=""
-              className="w-16 h-16 md:w-18 md:h-18 rounded-full object-cover border-2 border-pink-500 shadow-md"
+              className="  hidden md:block  w-16 h-16 md:w-18 md:h-18 rounded-full object-cover border-2 border-pink-500 shadow-md"
             />
             <span className="hidden md:block text-xl font-semibold text-blue-700 tracking-wide">
               Donato

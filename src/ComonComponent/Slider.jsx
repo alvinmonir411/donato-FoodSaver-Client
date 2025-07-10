@@ -13,7 +13,7 @@ const Slider = () => {
       loop={true}
       autoplay={{ delay: 3000, disableOnInteraction: false }}
       pagination={{ clickable: true }}
-      className="w-full h-[300px] md:h-[450px] rounded-xl overflow-hidden"
+      className="w-full  h-[300px] md:h-[450px] rounded-xl overflow-hidden"
     >
       {/* Slide 1 */}
       <SwiperSlide>

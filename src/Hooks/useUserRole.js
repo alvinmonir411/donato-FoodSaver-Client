@@ -13,11 +13,11 @@ const useUserRole = () => {
     enabled: !loading && !!user?.email,
     queryKey: ["user-role", user?.email],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/users/role/${user.email}`);
+      const res = await axiosSecure.get(`users/role/${user.email}`);
       return res.data?.role;
     },
   });
-
+  console.log(role);
   return { role, isRoleLoading: loading || isLoading };
 };
 

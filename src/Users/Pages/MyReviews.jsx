@@ -1,12 +1,13 @@
 import React, { useContext } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import useAxiosSecure from "../../Hooks/useAxiosSecure";
+
 import { AuthContext } from "../../Auth/AuthProvider";
 import LoadingSpiner from "../../Shared/LoadingSpiner";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaTrashAlt, FaRegClock } from "react-icons/fa";
 import { MdRestaurant, MdTitle } from "react-icons/md";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
 
 const MyReviews = () => {
   const { user } = useContext(AuthContext);
@@ -25,7 +26,7 @@ const MyReviews = () => {
     },
     enabled: !!user?.email,
   });
-
+  console.log(reviews);
   const deleteMutation = useMutation({
     mutationFn: async (reviewId) => {
       await axiosSecure.delete(`reviews/${reviewId}`);

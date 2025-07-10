@@ -5,6 +5,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
+  updateProfile,
 } from "firebase/auth";
 import React, { createContext, useEffect, useState } from "react";
 import { auth } from "./../Firebase.init";
@@ -23,8 +24,21 @@ const AuthProvider = ({ children }) => {
   };
 
   // Email/Password Registration
-  const handleEmailRegister = (email, password) => {
-    return createUserWithEmailAndPassword(auth, email, password);
+  const handleloginwitheamil = async (email, password, name, photoURL = "") => {
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await updateProfile(userCredential.user, {
+      displayName: name,
+      photoURL,
+    });
+
+    setUser({ ...userCredential.user, displayName: name, photoURL });
+
+    return userCredential;
   };
 
   // Email/Password Login
@@ -49,7 +63,7 @@ const AuthProvider = ({ children }) => {
 
   const ContextInfo = {
     handleGoogleLogin,
-    handleEmailRegister,
+    handleloginwitheamil,
     handleEmailLogin,
     loading,
     setLoading,

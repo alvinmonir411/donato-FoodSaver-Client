@@ -13,7 +13,6 @@ const UpdateProfile = ({ onClose }) => {
   const [photoUrl, setPhotoUrl] = useState("");
   const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
-
   // Fetch the current user data when the component loads
   useEffect(() => {
     const loadUserData = async () => {
@@ -39,7 +38,7 @@ const UpdateProfile = ({ onClose }) => {
     setLoading(true);
 
     try {
-      let updatedPhotoUrl = photoUrl; // default to existing photoUrl
+      let updatedPhotoUrl = photoUrl;
 
       if (imageFile) {
         const formData = new FormData();

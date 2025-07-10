@@ -43,7 +43,7 @@ const AddDonate = () => {
           restaurantEmail: user.email,
           location: data.location,
           image: imageUrl,
-          status: "Pending", // Pending until admin verifies
+          status: "Pending",
           isVerified: "Pending",
           createdAt: new Date(),
         };

@@ -14,13 +14,11 @@ const TransactionHistory = () => {
     queryKey: ["charity-transactions", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axiosSecure.get(
-        `/charity-role-requests?email=${user.email}`
-      );
+      const res = await axiosSecure.get(`getMytransection?email=${user.email}`);
       return res.data;
     },
   });
-
+  console.log(transactions);
   if (isLoading) return <p className="text-center">Loading...</p>;
 
   return (
@@ -42,7 +40,7 @@ const TransactionHistory = () => {
               </tr>
             </thead>
             <tbody>
-              {transactions.map((txn, idx) => (
+              {transactions?.map((txn, idx) => (
                 <tr key={txn._id}>
                   <td>{idx + 1}</td>
                   <td className="text-sm break-all">{txn.transactionId}</td>

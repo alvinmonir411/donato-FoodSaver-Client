@@ -40,6 +40,7 @@ import CharityFavorites from "./../Charity/CharityFavorites";
 
 import FeatureDonations from "./../Admin/Pages/FeatureDonations";
 import DonationStats from "../Restrunet/DonationStats";
+import Adminprofile from "../Admin/Pages/Adminprofile";
 
 const router = createBrowserRouter([
   {
@@ -178,6 +179,15 @@ const router = createBrowserRouter([
       // =============================
       // 🛡️ Admin Role Protected Routes
       // =============================
+      {
+        path: "admin/profile",
+        element: (
+          <AdminPrivetroute>
+            <Adminprofile />
+          </AdminPrivetroute>
+        ),
+      },
+
       {
         path: "admin/users",
         element: <AdminPrivetroute></AdminPrivetroute>,

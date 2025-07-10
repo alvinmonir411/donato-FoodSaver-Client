@@ -11,9 +11,9 @@ import {
 const AdminNavLinks = ({ navLinkClass }) => (
   <>
     <li>
-      <NavLink to="/dashboard/admin/settings" className={navLinkClass}>
+      <NavLink to="/dashboard/admin/profile" className={navLinkClass}>
         <FaCogs />
-        Admin Settings
+        Admin Profile
       </NavLink>
     </li>
     <li>

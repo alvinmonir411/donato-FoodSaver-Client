@@ -5,12 +5,12 @@ import useAxiosSecure from "./../../Hooks/useAxiosSecure";
 import { toast } from "react-toastify";
 import { AuthContext } from "../../Auth/AuthProvider";
 
-const CheckoutForm = ({ setIsModalOpen }) => {
+const CheckoutForm = ({ setIsModalOpen, formData }) => {
   const { user } = useContext(AuthContext);
   const axiosSecure = useAxiosSecure();
   const stripe = useStripe();
   const elements = useElements();
-
+  console.log(formData);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState(null);
   const [clientSecret, setClientSecret] = useState("");
@@ -73,7 +73,8 @@ const CheckoutForm = ({ setIsModalOpen }) => {
     if (paymentIntent.status === "succeeded") {
       try {
         // 5. Save to backend
-        const response = await axiosSecure.post(`charity_role_requests`, {
+        const response = await axiosSecure.post(`/charity_role_requests`, {
+          ...formData,
           email: user?.email,
           transactionId: paymentIntent.id,
           amount: 25,

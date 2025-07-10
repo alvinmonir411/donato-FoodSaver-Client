@@ -19,6 +19,8 @@ const modalVariants = {
 const UserProfile = () => {
   const { user } = useContext(AuthContext);
   const { role } = useUserRole();
+  if (!user) return null;
+  console.log(user?.displayName);
   const [showUpdateModal, setShowUpdateModal] = useState(false);
 
   // Close modal callback
@@ -27,7 +29,6 @@ const UserProfile = () => {
   return (
     <div className="py-10 px-4 shadow-2xl max-w-4xl mx-auto">
       <ProfileInfo user={user} role={role} />
-
       <button
         onClick={() => setShowUpdateModal(true)}
         className="btn mt-6 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md font-semibold shadow-md"
