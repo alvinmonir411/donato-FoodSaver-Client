@@ -14,8 +14,9 @@ import {
   Legend,
 } from "recharts";
 import { AuthContext } from "../Auth/AuthProvider";
-import useAxiosSecure from "../Hooks/useAxiosSecure";
+
 import LoadingSpiner from "../Shared/LoadingSpiner";
+import useAxiosSecure from "./../Hooks/useAxiosSecure";
 
 const CharityDashboard = () => {
   const { user } = useContext(AuthContext);
@@ -24,7 +25,7 @@ const CharityDashboard = () => {
   const { data, isLoading, error } = useQuery({
     queryKey: ["charity-dashboard", user?.email],
     queryFn: async () => {
-      const res = await axiosSecure.get("/charity/dashboard-stats");
+      const res = await axiosSecure.get("charity/dashboard-stats");
       return res.data;
     },
     enabled: !!user?.email,

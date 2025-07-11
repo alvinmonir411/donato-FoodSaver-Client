@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../Hooks/useAxiosSecure";
@@ -8,16 +8,27 @@ const AllDonations = () => {
   const axiosSecure = useAxiosSecure();
 
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sortField, setSortField] = useState("createdAt");
   const [sortOrder, setSortOrder] = useState("desc");
   const [page, setPage] = useState(1);
   const limit = 10;
 
+  // ✅ Debounce logic inside component
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1); // Reset to page 1 on new search
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [search]);
+
   const { data, isLoading, error } = useQuery({
-    queryKey: ["all-donations", search, sortField, sortOrder, page],
+    queryKey: ["all-donations", debouncedSearch, sortField, sortOrder, page],
     queryFn: async () => {
       const res = await axiosSecure.get(
-        `/alldonations?search=${search}&sortField=${sortField}&sortOrder=${sortOrder}&page=${page}&limit=${limit}`
+        `/alldonations?search=${debouncedSearch}&sortField=${sortField}&sortOrder=${sortOrder}&page=${page}&limit=${limit}`
       );
       return res.data;
     },
@@ -26,11 +37,6 @@ const AllDonations = () => {
 
   const donations = data?.donations || [];
   const pagination = data?.pagination || { page: 1, totalPages: 1 };
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    setPage(1); // Reset to page 1 on new search
-  };
 
   if (isLoading) return <LoadingSpiner />;
   if (error)
@@ -51,10 +57,7 @@ const AllDonations = () => {
       </h1>
 
       {/* 🔍 Search + Sort Controls */}
-      <form
-        onSubmit={handleSearchSubmit}
-        className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8"
-      >
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
         <input
           type="text"
           placeholder="Search by location..."
@@ -82,12 +85,8 @@ const AllDonations = () => {
             <option value="desc">Descending</option>
             <option value="asc">Ascending</option>
           </select>
-
-          <button type="submit" className="btn btn-primary">
-            Search
-          </button>
         </div>
-      </form>
+      </div>
 
       {/* 🧺 Donations Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">

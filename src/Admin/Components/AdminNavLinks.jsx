@@ -1,46 +1,66 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import {
-  FaCogs,
-  FaUsers,
-  FaClipboardList,
-  FaInbox,
+  FaUserShield,
+  FaUserCog,
+  FaUserFriends,
+  FaClipboardCheck,
   FaStar,
 } from "react-icons/fa";
 
-const AdminNavLinks = ({ navLinkClass }) => (
-  <>
-    <li>
-      <NavLink to="/dashboard/admin/profile" className={navLinkClass}>
-        <FaCogs />
-        Admin Profile
-      </NavLink>
-    </li>
-    <li>
-      <NavLink to="/dashboard/admin/charity-requests" className={navLinkClass}>
-        <FaUsers />
-        Manage Role Requests
-      </NavLink>
-    </li>
-    <li>
-      <NavLink to="/dashboard/admin/assign-role" className={navLinkClass}>
-        <FaUsers />
-        Manage Users
-      </NavLink>
-    </li>
-    <li>
-      <NavLink to="/dashboard/admin/manage-donations" className={navLinkClass}>
-        <FaClipboardList />
-        Manage Donations
-      </NavLink>
-    </li>
-    <li>
-      <NavLink to="/dashboard/admin/feature-donations" className={navLinkClass}>
-        <FaStar />
-        Feature Donations
-      </NavLink>
-    </li>
-  </>
-);
+const AdminNavLinks = ({ navLinkClass }) => {
+  const getActiveClass = ({ isActive }) =>
+    `${navLinkClass} ${
+      isActive ? "text-white bg-green-600 font-semibold" : "text-gray-700"
+    }`;
+
+  return (
+    <>
+      <li>
+        <NavLink to="/dashboard/admin/profile" className={getActiveClass}>
+          <FaUserShield />
+          Admin Profile
+        </NavLink>
+      </li>
+
+      <li>
+        <NavLink
+          to="/dashboard/admin/charity-requests"
+          className={getActiveClass}
+        >
+          <FaUserCog />
+          Role Requests
+        </NavLink>
+      </li>
+
+      <li>
+        <NavLink to="/dashboard/admin/assign-role" className={getActiveClass}>
+          <FaUserFriends />
+          Manage Users
+        </NavLink>
+      </li>
+
+      <li>
+        <NavLink
+          to="/dashboard/admin/manage-donations"
+          className={getActiveClass}
+        >
+          <FaClipboardCheck />
+          Manage Donations
+        </NavLink>
+      </li>
+
+      <li>
+        <NavLink
+          to="/dashboard/admin/feature-donations"
+          className={getActiveClass}
+        >
+          <FaStar />
+          Feature Donations
+        </NavLink>
+      </li>
+    </>
+  );
+};
 
 export default AdminNavLinks;

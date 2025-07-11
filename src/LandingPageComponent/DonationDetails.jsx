@@ -50,7 +50,7 @@ const DonationDetails = () => {
       return res.data;
     },
   });
-  console.log(reviews);
+  
   // Mutation to add favorite
   const favoriteMutation = useMutation({
     mutationFn: async () => {

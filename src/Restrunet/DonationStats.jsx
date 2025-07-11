@@ -1,5 +1,4 @@
 import React, { useContext, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import {
   BarChart,
   Bar,
@@ -13,9 +12,11 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { AuthContext } from "../Auth/AuthProvider";
-import useAxiosSecure from "../Hooks/useAxiosSecure";
-import LoadingSpiner from "../Shared/LoadingSpiner";
+
+import { useQuery } from "@tanstack/react-query";
+import useAxiosSecure from "./../Hooks/useAxiosSecure";
+import { AuthContext } from "./../Auth/AuthProvider";
+import LoadingSpiner from "./../Shared/LoadingSpiner";
 
 const COLORS = [
   "#4f46e5",
@@ -32,10 +33,14 @@ const DonationStats = () => {
   const { user } = useContext(AuthContext);
 
   const [chartType, setChartType] = useState("pie");
-  const [startDate, setStartDate] = useState(""); // optional
-  const [endDate, setEndDate] = useState(""); // optional
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
-  const { data: stats = [], isLoading } = useQuery({
+  const {
+    data: stats = [],
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["donation-stats", user?.email, startDate, endDate],
     queryFn: async () => {
       const res = await axiosSecure.get(
@@ -50,6 +55,10 @@ const DonationStats = () => {
     setChartType(chartType === "pie" ? "bar" : "pie");
   };
 
+  const applyFilter = () => {
+    refetch();
+  };
+
   if (isLoading) return <LoadingSpiner />;
 
   return (
@@ -58,14 +67,12 @@ const DonationStats = () => {
         <h2 className="text-xl font-bold text-blue-700 text-center md:text-left">
           Donation Statistics
         </h2>
-
-        {/* Chart Toggle Button */}
         <button onClick={toggleChart} className="btn btn-sm btn-secondary">
           Switch to {chartType === "pie" ? "Bar" : "Pie"} Chart
         </button>
       </div>
 
-      {/* Optional: Date Range Filter */}
+      {/* 🔍 Date Range Filter */}
       <div className="flex flex-wrap gap-4 items-center mb-4">
         <input
           type="date"
@@ -79,10 +86,7 @@ const DonationStats = () => {
           onChange={(e) => setEndDate(e.target.value)}
           className="input input-bordered input-sm"
         />
-        <button
-          className="btn btn-sm btn-primary"
-          onClick={() => setChartType(chartType)} // trigger refetch via queryKey change
-        >
+        <button className="btn btn-sm btn-primary" onClick={applyFilter}>
           Apply Filter
         </button>
       </div>
