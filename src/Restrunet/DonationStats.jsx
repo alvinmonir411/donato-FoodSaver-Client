@@ -1,4 +1,7 @@
 import React, { useContext, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosSecure from "./../Hooks/useAxiosSecure";
+import { AuthContext } from "./../Auth/AuthProvider";
 import {
   BarChart,
   Bar,
@@ -12,12 +15,9 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import LoadingSpiner from "../Shared/LoadingSpiner";
 
-import { useQuery } from "@tanstack/react-query";
-import useAxiosSecure from "./../Hooks/useAxiosSecure";
-import { AuthContext } from "./../Auth/AuthProvider";
-import LoadingSpiner from "./../Shared/LoadingSpiner";
-
+// Define chart colors for pie and bar charts
 const COLORS = [
   "#4f46e5",
   "#10b981",
@@ -36,9 +36,11 @@ const DonationStats = () => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
+  // Fetch data using React Query
   const {
-    data: stats = [],
+    data: response = {}, // Default to empty object if no data is returned
     isLoading,
+    error,
     refetch,
   } = useQuery({
     queryKey: ["donation-stats", user?.email, startDate, endDate],
@@ -46,20 +48,38 @@ const DonationStats = () => {
       const res = await axiosSecure.get(
         `/restaurant-donation-stats?email=${user.email}&startDate=${startDate}&endDate=${endDate}`
       );
+      console.log("Fetched stats:", res.data); // Log the response to check its structure
       return res.data;
     },
     enabled: !!user?.email,
   });
 
+  // Extract the stats array from the response
+  const stats = response.stats || []; // Default to empty array if stats doesn't exist
+
+  // Toggle between Pie and Bar charts
   const toggleChart = () => {
     setChartType(chartType === "pie" ? "bar" : "pie");
   };
 
+  // Apply date range filter
   const applyFilter = () => {
-    refetch();
+    refetch(); // Refetch data with updated date range
   };
 
   if (isLoading) return <LoadingSpiner />;
+
+  // Handle error during data fetching
+  if (error) {
+    return (
+      <p className="text-center text-red-600 mt-10">
+        Failed to load donation data.
+      </p>
+    );
+  }
+
+  // Safely check if stats is an array before calling map
+  const isArrayStats = Array.isArray(stats) && stats.length > 0;
 
   return (
     <div className="p-6 bg-white shadow rounded-lg mt-6">
@@ -91,11 +111,7 @@ const DonationStats = () => {
         </button>
       </div>
 
-      {stats.length === 0 ? (
-        <p className="text-center text-gray-500">
-          No donation data available yet.
-        </p>
-      ) : (
+      {isArrayStats ? (
         <ResponsiveContainer width="100%" height={350}>
           {chartType === "pie" ? (
             <PieChart>
@@ -141,6 +157,25 @@ const DonationStats = () => {
             </BarChart>
           )}
         </ResponsiveContainer>
+      ) : (
+        <p className="text-center text-gray-500">
+          No donation data available yet.
+        </p>
+      )}
+
+      {/* Stats Summary */}
+      {isArrayStats && (
+        <div className="mt-6">
+          <h3 className="text-lg font-semibold text-gray-700">
+            Stats Summary:
+          </h3>
+          {stats.map((stat) => (
+            <div key={stat.foodType} className="flex justify-between py-2">
+              <span className="font-medium">{stat.foodType}</span>
+              <span className="text-xl font-bold">{stat.totalQuantity}</span>
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );
