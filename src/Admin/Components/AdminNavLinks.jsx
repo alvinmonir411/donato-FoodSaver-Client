@@ -35,12 +35,6 @@ const AdminNavLinks = ({ navLinkClass }) => (
       </NavLink>
     </li>
     <li>
-      <NavLink to="/dashboard/admin/manage-requests" className={navLinkClass}>
-        <FaInbox />
-        Manage Requests
-      </NavLink>
-    </li>
-    <li>
       <NavLink to="/dashboard/admin/feature-donations" className={navLinkClass}>
         <FaStar />
         Feature Donations

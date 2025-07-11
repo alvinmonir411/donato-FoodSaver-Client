@@ -2,6 +2,7 @@ import React from "react";
 import useUserRole from "../Hooks/useUserRole";
 import DonationStats from "../Restrunet/DonationStats";
 import CharityDashboard from "../Charity/CharityDashboard";
+import AdminDashboard from "../Admin/Pages/AdminDashboard";
 
 const HomeDashboard = () => {
   const { role } = useUserRole();
@@ -9,7 +10,7 @@ const HomeDashboard = () => {
     <div>
       {role === "Restaurant" && <DonationStats />}
       {role === "charity" && <CharityDashboard />}
-      {/* {role === "Restaurant" && <DonationStats />} */}
+      {role === "admin" && <AdminDashboard />}
     </div>
   );
 };

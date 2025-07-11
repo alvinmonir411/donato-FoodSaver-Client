@@ -56,9 +56,7 @@ const LatestCharityRequests = () => {
       </h2>
 
       {data.length === 0 ? (
-        <p className="text-center text-gray-600">
-          No recent charity requests available.
-        </p>
+        <p className="text-center ">No recent charity requests available.</p>
       ) : (
         <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           {data.map((request, index) => (
@@ -67,19 +65,19 @@ const LatestCharityRequests = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 p-6"
+              className=" rounded-2xl shadow-md hover:shadow-xl transition duration-300 p-6"
             >
               <div className="flex flex-col h-full">
                 <h3 className="text-xl font-semibold text-blue-700 mb-1">
                   {request.userName}
                 </h3>
-                <p className="text-sm text-gray-500 mb-2">{request.email}</p>
-                <p className="text-gray-600 line-clamp-3 mb-4">
-                  <span className="font-medium text-gray-800">Mission:</span>{" "}
+                <p className="text-sm mb-2">{request.email}</p>
+                <p className=" line-clamp-3 mb-4">
+                  <span className="font-medium ">Mission:</span>{" "}
                   {request.mission || "No mission statement provided."}
                 </p>
-                <p className="text-gray-600 mb-2">
-                  <span className="font-medium text-gray-800">
+                <p className=" mb-2">
+                  <span className="font-medium ">
                     Organization:
                   </span>{" "}
                   {request.organization || "N/A"}

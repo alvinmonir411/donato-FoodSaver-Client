@@ -35,11 +35,8 @@ import MyRequests from "./../Charity/MyRequests";
 import MyPickups from "./../Charity/MyPickups";
 import ReceivedDonations from "./../Charity/ReceivedDonations";
 import CharityTransactions from "./../Charity/CharityTransactions ";
-import { Elements } from "@stripe/react-stripe-js";
 import CharityFavorites from "./../Charity/CharityFavorites";
-
 import FeatureDonations from "./../Admin/Pages/FeatureDonations";
-import DonationStats from "../Restrunet/DonationStats";
 import Adminprofile from "../Admin/Pages/Adminprofile";
 
 const router = createBrowserRouter([
@@ -188,10 +185,6 @@ const router = createBrowserRouter([
         ),
       },
 
-      {
-        path: "admin/users",
-        element: <AdminPrivetroute></AdminPrivetroute>,
-      },
       {
         path: "admin/charity-requests",
         element: (
