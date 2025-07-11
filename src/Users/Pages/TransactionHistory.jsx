@@ -18,7 +18,7 @@ const TransactionHistory = () => {
       return res.data;
     },
   });
-  console.log(transactions);
+
   if (isLoading) return <p className="text-center">Loading...</p>;
 
   return (

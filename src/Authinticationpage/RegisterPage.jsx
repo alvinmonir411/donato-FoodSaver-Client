@@ -27,15 +27,15 @@ const RegisterPage = () => {
   } = useForm();
 
   const onSubmit = async ({ name, email, password }) => {
-    console.log(name, email, password);
+   
     setLoading(true);
-    console.log(handleloginwitheamil);
+  
     try {
       const res = await handleloginwitheamil(email, password, name);
 
       const user = res.user;
       setUser(user);
-      console.log(user);
+     
       const userInfo = {
         name,
         email,

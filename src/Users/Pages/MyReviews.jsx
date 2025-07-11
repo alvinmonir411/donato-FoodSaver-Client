@@ -26,7 +26,7 @@ const MyReviews = () => {
     },
     enabled: !!user?.email,
   });
-  console.log(reviews);
+
   const deleteMutation = useMutation({
     mutationFn: async (reviewId) => {
       await axiosSecure.delete(`reviews/${reviewId}`);

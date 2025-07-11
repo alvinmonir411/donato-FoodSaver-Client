@@ -2,7 +2,7 @@ import React from "react";
 
 const ProfileInfo = ({ user, role }) => {
   if (!user) return null;
-  console.log(user);
+
   return (
     <div className="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 space-y-4 text-center">
       <img

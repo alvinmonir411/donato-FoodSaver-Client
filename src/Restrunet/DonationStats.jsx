@@ -48,7 +48,7 @@ const DonationStats = () => {
       const res = await axiosSecure.get(
         `/restaurant-donation-stats?email=${user.email}&startDate=${startDate}&endDate=${endDate}`
       );
-      console.log("Fetched stats:", res.data); // Log the response to check its structure
+
       return res.data;
     },
     enabled: !!user?.email,

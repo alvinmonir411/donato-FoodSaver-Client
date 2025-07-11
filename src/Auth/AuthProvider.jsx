@@ -9,21 +9,21 @@ import {
 } from "firebase/auth";
 import React, { createContext, useEffect, useState } from "react";
 import { auth } from "./../Firebase.init";
+import axios from "axios";
+import LoadingSpiner from "../Shared/LoadingSpiner";
 
 export const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null); // Start with null instead of an empty array
+  const [user, setUser] = useState(null);
 
   const [loading, setLoading] = useState(true);
 
-  // Google Login and Register
   const googleProvider = new GoogleAuthProvider();
   const handleGoogleLogin = () => {
     return signInWithPopup(auth, googleProvider);
   };
 
-  // Email/Password Registration
   const handleloginwitheamil = async (email, password, name, photoURL = "") => {
     const userCredential = await createUserWithEmailAndPassword(
       auth,
@@ -47,20 +47,40 @@ const AuthProvider = ({ children }) => {
   };
   // 🔴 Logout Function
   const logout = () => {
-    setLoading(true);
+    setUser(null);
+    localStorage.removeItem("token");
+    setLoading(false);
     return signOut(auth);
   };
 
   // Track auth state
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
-      setLoading(false); // stop loading when user data is fetched
+      if (user?.email) {
+        try {
+          // Make sure the API URL ends with a '/'
+          const response = await axios.post(
+            `${import.meta.env.VITE_API_URL}jwt`,
+            {
+              email: user.email,
+            }
+          );
+          localStorage.setItem("token", response.data.token);
+        } catch (error) {
+          console.error("Error getting JWT:", error);
+        }
+      }
+
+      setLoading(false);
     });
 
     return () => unsubscribe();
   }, []);
 
+  if (loading) {
+    return <LoadingSpiner />;
+  }
   const ContextInfo = {
     handleGoogleLogin,
     handleloginwitheamil,

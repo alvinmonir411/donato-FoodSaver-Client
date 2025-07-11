@@ -23,7 +23,7 @@ const LatestCharityRequests = () => {
   if (isLoading)
     return (
       <section className="py-12 px-4 container mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-10 text-blue-700">
+        <h2 className="text-3xl font-extrabold text-center mb-10 ">
           🌟 Latest Charity Requests
         </h2>
         <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
@@ -50,8 +50,8 @@ const LatestCharityRequests = () => {
     );
 
   return (
-    <section className="py-12 px-4 max-w-7xl mx-auto">
-      <h2 className="text-3xl font-bold text-center mb-10 text-blue-700">
+    <section className="py-12 px-4 container mx-auto">
+      <h2 className="text-3xl font-bold text-center mb-10">
         🌟 Latest Charity Requests
       </h2>
 
@@ -77,9 +77,7 @@ const LatestCharityRequests = () => {
                   {request.mission || "No mission statement provided."}
                 </p>
                 <p className=" mb-2">
-                  <span className="font-medium ">
-                    Organization:
-                  </span>{" "}
+                  <span className="font-medium ">Organization:</span>{" "}
                   {request.organization || "N/A"}
                 </p>
                 <div className="mt-auto flex flex-wrap gap-2">

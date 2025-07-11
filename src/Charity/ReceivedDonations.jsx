@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AuthContext } from "../Auth/AuthProvider";
-import useAxiosSecure from "../Hooks/useAxiosSecure";
+
 import {
   FaUtensils,
   FaClock,
@@ -12,6 +12,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import LoadingSpiner from "../Shared/LoadingSpiner";
 import { toast } from "react-toastify";
+import useAxiosSecure from "../Hooks/useAxiosSecure";
 
 const ReceivedDonations = () => {
   const { user } = useContext(AuthContext);
@@ -26,11 +27,11 @@ const ReceivedDonations = () => {
   const { data: donations = [], isLoading } = useQuery({
     queryKey: ["received-donations", user?.email],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/donate?email=${user.email}`);
+      const res = await axiosSecure.get(`donate?email=${user.email}`);
       return res.data;
     },
   });
-
+  console.log(donations);
   const reviewMutation = useMutation({
     mutationFn: async () => {
       if (!selectedDonation || reviewRating === 0) {

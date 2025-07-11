@@ -20,7 +20,7 @@ const Adminprofile = () => {
   const { user } = useContext(AuthContext);
   const { role } = useUserRole();
   if (!user) return null;
-  console.log(user?.displayName);
+ 
   const [showUpdateModal, setShowUpdateModal] = useState(false);
 
   // Close modal callback

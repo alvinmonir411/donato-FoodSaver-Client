@@ -10,7 +10,7 @@ const CheckoutForm = ({ setIsModalOpen, formData }) => {
   const axiosSecure = useAxiosSecure();
   const stripe = useStripe();
   const elements = useElements();
-  console.log(formData);
+
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState(null);
   const [clientSecret, setClientSecret] = useState("");

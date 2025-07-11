@@ -9,6 +9,9 @@ import {
 } from "react-icons/fa";
 
 const AdminNavLinks = ({ navLinkClass }) => {
+
+console.log
+
   const getActiveClass = ({ isActive }) =>
     `${navLinkClass} ${
       isActive ? "text-white bg-green-600 font-semibold" : "text-gray-700"

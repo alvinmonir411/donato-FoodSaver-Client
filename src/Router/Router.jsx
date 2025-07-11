@@ -81,7 +81,11 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <HomeDashboard />,
+        element: (
+          <PrivateRoute>
+            <HomeDashboard />
+          </PrivateRoute>
+        ),
       },
 
       // =============================
@@ -90,41 +94,49 @@ const router = createBrowserRouter([
       {
         path: "profile",
         element: (
-          <UserPrivetRoute>
-            <UserProfile />
-          </UserPrivetRoute>
+          <PrivateRoute>
+            <UserPrivetRoute>
+              <UserProfile />
+            </UserPrivetRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "reviews",
         element: (
-          <UserPrivetRoute>
-            <MyReviews />
-          </UserPrivetRoute>
+          <PrivateRoute>
+            <UserPrivetRoute>
+              <MyReviews />
+            </UserPrivetRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "favorites",
         element: (
-          <UserPrivetRoute>
-            <FavoritesPage />
-          </UserPrivetRoute>
+          <PrivateRoute>
+            <UserPrivetRoute>
+              <FavoritesPage />
+            </UserPrivetRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "transactions",
         element: (
-          <UserPrivetRoute>
-            <TransactionHistory />
-          </UserPrivetRoute>
+          <PrivateRoute>
+            <PrivateRoute></PrivateRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "user/charity",
         element: (
-          <UserPrivetRoute>
-            <RequestCharityRole />
-          </UserPrivetRoute>
+          <PrivateRoute>
+            <UserPrivetRoute>
+              <RequestCharityRole />
+            </UserPrivetRoute>
+          </PrivateRoute>
         ),
       },
 
@@ -135,41 +147,51 @@ const router = createBrowserRouter([
       {
         path: "my-donations",
         element: (
-          <RestaurantPrivateRoute>
-            <MyDonations />
-          </RestaurantPrivateRoute>
+          <PrivateRoute>
+            <RestaurantPrivateRoute>
+              <MyDonations />
+            </RestaurantPrivateRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "restaurant-profile",
         element: (
-          <RestaurantPrivateRoute>
-            <RestrurentProfile />
-          </RestaurantPrivateRoute>
+          <PrivateRoute>
+            <RestaurantPrivateRoute>
+              <RestrurentProfile />
+            </RestaurantPrivateRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "add-donation",
         element: (
-          <RestaurantPrivateRoute>
-            <AddDonate />
-          </RestaurantPrivateRoute>
+          <PrivateRoute>
+            <RestaurantPrivateRoute>
+              <AddDonate />
+            </RestaurantPrivateRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "restaurant/update-donation/:id",
         element: (
-          <RestaurantPrivateRoute>
-            <UpdateDonation />
-          </RestaurantPrivateRoute>
+          <PrivateRoute>
+            <RestaurantPrivateRoute>
+              <UpdateDonation />
+            </RestaurantPrivateRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "requested-donations",
         element: (
-          <RestaurantPrivateRoute>
-            <RequestDonations />
-          </RestaurantPrivateRoute>
+          <PrivateRoute>
+            <RestaurantPrivateRoute>
+              <RequestDonations />
+            </RestaurantPrivateRoute>
+          </PrivateRoute>
         ),
       },
 
@@ -179,42 +201,52 @@ const router = createBrowserRouter([
       {
         path: "admin/profile",
         element: (
-          <AdminPrivetroute>
-            <Adminprofile />
-          </AdminPrivetroute>
+          <PrivateRoute>
+            <AdminPrivetroute>
+              <Adminprofile />
+            </AdminPrivetroute>
+          </PrivateRoute>
         ),
       },
 
       {
         path: "admin/charity-requests",
         element: (
-          <AdminPrivetroute>
-            <CharityRequests />
-          </AdminPrivetroute>
+          <PrivateRoute>
+            <AdminPrivetroute>
+              <CharityRequests />
+            </AdminPrivetroute>
+          </PrivateRoute>
         ),
       },
       {
         path: "admin/assign-role",
         element: (
-          <AdminPrivetroute>
-            <ManageUsers />
-          </AdminPrivetroute>
+          <PrivateRoute>
+            <AdminPrivetroute>
+              <ManageUsers />
+            </AdminPrivetroute>
+          </PrivateRoute>
         ),
       },
       {
         path: "admin/manage-donations",
         element: (
-          <AdminPrivetroute>
-            <ManageDonations />
-          </AdminPrivetroute>
+          <PrivateRoute>
+            <AdminPrivetroute>
+              <ManageDonations />
+            </AdminPrivetroute>
+          </PrivateRoute>
         ),
       },
       {
         path: "admin/feature-donations",
         element: (
-          <AdminPrivetroute>
-            <FeatureDonations />
-          </AdminPrivetroute>
+          <PrivateRoute>
+            <AdminPrivetroute>
+              <FeatureDonations />
+            </AdminPrivetroute>
+          </PrivateRoute>
         ),
       },
 
@@ -224,49 +256,61 @@ const router = createBrowserRouter([
       {
         path: "charity/profile",
         element: (
-          <PrivetCharityRoute>
-            <CharityProfile />
-          </PrivetCharityRoute>
+          <PrivateRoute>
+            <PrivetCharityRoute>
+              <CharityProfile />
+            </PrivetCharityRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "charity/requests",
         element: (
-          <PrivetCharityRoute>
-            <MyRequests />
-          </PrivetCharityRoute>
+          <PrivateRoute>
+            <PrivetCharityRoute>
+              <MyRequests />
+            </PrivetCharityRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "charity/pickups",
         element: (
-          <PrivetCharityRoute>
-            <MyPickups />
-          </PrivetCharityRoute>
+          <PrivateRoute>
+            <PrivetCharityRoute>
+              <MyPickups />
+            </PrivetCharityRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "charity/received",
         element: (
-          <PrivetCharityRoute>
-            <ReceivedDonations />
-          </PrivetCharityRoute>
+          <PrivateRoute>
+            <PrivetCharityRoute>
+              <ReceivedDonations />
+            </PrivetCharityRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "charity/transactions",
         element: (
-          <PrivetCharityRoute>
-            <CharityTransactions />
-          </PrivetCharityRoute>
+          <PrivateRoute>
+            <PrivetCharityRoute>
+              <CharityTransactions />
+            </PrivetCharityRoute>
+          </PrivateRoute>
         ),
       },
       {
         path: "charity/Favoraite",
         element: (
-          <PrivetCharityRoute>
-            <CharityFavorites />
-          </PrivetCharityRoute>
+          <PrivateRoute>
+            <PrivetCharityRoute>
+              <CharityFavorites />
+            </PrivetCharityRoute>
+          </PrivateRoute>
         ),
       },
     ],

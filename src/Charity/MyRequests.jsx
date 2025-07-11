@@ -1,9 +1,9 @@
 import React, { useContext } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import { AuthContext } from "../Auth/AuthProvider";
+import useAxiosSecure from "./../Hooks/useAxiosSecure";
+import { AuthContext } from "./../Auth/AuthProvider";
 import LoadingSpiner from "../Shared/LoadingSpiner";
-import useAxiosSecure from "../Hooks/useAxiosSecure";
 
 const MyRequests = () => {
   const axiosSecure = useAxiosSecure();
@@ -16,44 +16,48 @@ const MyRequests = () => {
     isError,
     error,
   } = useQuery({
-    queryKey: ["my-requests", user?.email],
+    queryKey: ["charity-requests", user?.email],
     queryFn: async () => {
-      const res = await axiosSecure.get(`requests?email=${user.email}`);
+      const res = await axiosSecure.get(
+        `charity/my-requests?email=${user.email}`
+      );
       return res.data;
     },
-    enabled: !!user?.email, // only run if user.email exists
+    enabled: !!user?.email,
   });
 
   const cancelMutation = useMutation({
     mutationFn: async (id) => {
-      return await axiosSecure.delete(`donations/cancel-request/${id}`);
+      return await axiosSecure.delete(`charity/cancel-request/${id}`);
     },
     onSuccess: () => {
-      toast.success("Request cancelled.");
-      queryClient.invalidateQueries(["my-requests", user?.email]);
+      toast.success("Request cancelled successfully.");
+      queryClient.invalidateQueries(["charity-requests", user?.email]);
     },
     onError: () => {
-      toast.error("Failed to cancel request. Try again.");
+      toast.error("Failed to cancel request.");
     },
   });
 
-  if (isLoading)
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-48">
         <LoadingSpiner />
       </div>
     );
+  }
 
-  if (isError)
+  if (isError) {
     return (
       <div className="text-center text-red-500 py-10">
         Error loading requests: {error.message}
       </div>
     );
+  }
 
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-3xl font-semibold mb-6 text-center text-gray-800">
+    <div className="max-w-5xl mx-auto px-4 py-8 bg-white rounded-lg shadow-md">
+      <h2 className="text-3xl font-semibold text-center mb-6 text-gray-800">
         My Requests
       </h2>
 
@@ -69,13 +73,14 @@ const MyRequests = () => {
               <h3 className="text-xl font-bold mb-2 text-indigo-600">
                 {item.title}
               </h3>
-              <div className="grid grid-cols-2 gap-4 text-gray-700">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-gray-700">
                 <p>
                   <span className="font-semibold">Restaurant:</span>{" "}
                   {item.restaurantName}
                 </p>
                 <p>
-                  <span className="font-semibold">Type:</span> {item.foodType}
+                  <span className="font-semibold">Food Type:</span>{" "}
+                  {item.foodType}
                 </p>
                 <p>
                   <span className="font-semibold">Quantity:</span>{" "}
@@ -97,7 +102,7 @@ const MyRequests = () => {
                 </p>
               </div>
 
-              {item.status === "Pending" && (
+              {item.status === "Requested" && (
                 <button
                   onClick={() => cancelMutation.mutate(item._id)}
                   disabled={cancelMutation.isLoading}

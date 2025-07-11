@@ -6,7 +6,7 @@ import { AuthContext } from "../Auth/AuthProvider";
 
 const useUserRole = () => {
   const { user, loading } = useContext(AuthContext);
-  console.log(user?.email);
+
   const axiosSecure = useAxiosSecure();
 
   const { data: role = null, isLoading } = useQuery({
@@ -17,7 +17,7 @@ const useUserRole = () => {
       return res.data?.role;
     },
   });
-  console.log(role);
+
   return { role, isRoleLoading: loading || isLoading };
 };
 

@@ -83,9 +83,7 @@ const ImpactAndStories = () => {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
       >
-        <h2 className="text-3xl text-blue-700 font-bold mb-8 t">
-          Our Impact So Far
-        </h2>
+        <h2 className="text-3xl  font-semibold mb-8 t">Our Impact So Far</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
           {statsData.map(({ id, title, value }) => (
             <StatCard key={id} title={title} value={value} />
@@ -101,7 +99,7 @@ const ImpactAndStories = () => {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
       >
-        <h2 className="text-3xl text-blue-700 font-bold mb-10 text-center ">
+        <h2 className="text-3xl  font-semibold mb-10 text-center ">
           Community Success Stories
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

@@ -16,7 +16,7 @@ const RequestCharityRole = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [requestStatus, setRequestStatus] = useState(null);
   const [formData, setFormData] = useState(null);
-  console.log(user);
+
   const {
     register,
     handleSubmit,

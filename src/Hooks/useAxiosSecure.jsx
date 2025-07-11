@@ -1,7 +1,5 @@
 import { useMemo } from "react";
 import axios from "axios";
-import { getIdToken } from "firebase/auth";
-import { auth } from "../Firebase.init";
 
 const useAxiosSecure = () => {
   const axiosInstance = useMemo(() => {
@@ -10,13 +8,10 @@ const useAxiosSecure = () => {
     });
 
     instance.interceptors.request.use(
-      async (config) => {
-        const user = auth.currentUser;
-        if (user) {
-          const token = await getIdToken(user, false);
-          if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
-          }
+      (config) => {
+        const token = localStorage.getItem("token");
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
         }
         return config;
       },
