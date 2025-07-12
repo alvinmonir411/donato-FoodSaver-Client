@@ -1,24 +1,23 @@
-import React, { use } from "react";
+import React, { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
-
 import { format } from "date-fns";
-
-import { AuthContext } from "../../Auth/AuthProvider";
-import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import { AuthContext } from "./../../Auth/AuthProvider";
+import useAxiosSecure from "./../../Hooks/useAxiosSecure";
 
 const TransactionHistory = () => {
-  const { user } = use(AuthContext);
+  const { user } = useContext(AuthContext);
   const axiosSecure = useAxiosSecure();
 
   const { data: transactions = [], isLoading } = useQuery({
     queryKey: ["charity-transactions", user?.email],
-    enabled: !!user?.email,
+    // enabled: !!user?.email,
     queryFn: async () => {
       const res = await axiosSecure.get(`getMytransection?email=${user.email}`);
       return res.data;
     },
   });
 
+  if (!user?.email) return <p>Loading user info...</p>;
   if (isLoading) return <p className="text-center">Loading...</p>;
 
   return (

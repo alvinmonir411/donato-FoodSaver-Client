@@ -125,7 +125,7 @@ const router = createBrowserRouter([
         path: "transactions",
         element: (
           <PrivateRoute>
-            <PrivateRoute></PrivateRoute>
+            <TransactionHistory />
           </PrivateRoute>
         ),
       },
